@@ -304,6 +304,25 @@ export const asyncRoutes = [
         },
       },
       {
+        path: "sku-list",
+        name: "SkuList",
+        component: () => import("@/views/vab/sku-list.vue"),
+        meta: {
+          title: "SKU管理",
+          permissions: ["admin"],
+        },
+      },
+      {
+        path: "sku-edit",
+        name: "SkuEdit",
+        component: () => import("@/views/vab/sku-edit.vue"),
+        meta: {
+          title: "SKU编辑",
+          permissions: ["admin"],
+        },
+        hidden: true, // 不在菜单中显示
+      },
+      {
         path: "order",
         name: "Order",
         component: () => import("@/views/vab/order.vue"),
