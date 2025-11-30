@@ -312,6 +312,25 @@ export const asyncRoutes = [
           permissions: ["admin"],
         },
       },
+      {
+        path: "news",
+        name: "News",
+        component: () => import("@/views/news/index.vue"),
+        meta: {
+          title: "资讯聚合",
+          permissions: ["admin"],
+        },
+      },
+      {
+        path: "article/:id",
+        name: "ArticleDetail",
+        component: () => import("@/views/news/detail.vue"),
+        meta: {
+          title: "文章详情",
+          permissions: ["admin"],
+        },
+        hidden: true,
+      },
       // {
       //   path: "campaign",
       //   name: "Campaign",
