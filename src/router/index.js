@@ -312,6 +312,15 @@ export const asyncRoutes = [
           permissions: ["admin"],
         },
       },
+      {
+        path: "sku",
+        name: "Sku",
+        component: () => import("@/views/vab/sku.vue"),
+        meta: {
+          title: "SKU管理",
+          permissions: ["admin"],
+        },
+      },
       // {
       //   path: "campaign",
       //   name: "Campaign",
