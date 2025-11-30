@@ -187,11 +187,18 @@ instance.interceptors.response.use(
           errorMsg = "后端接口请求超时";
         } else if (message.includes("Request failed with status code")) {
           const code = message.substr(message.length - 3);
+          // 静默处理404错误，不显示错误消息
+          if (code === "404") {
+            return Promise.reject(error);
+          }
           errorMsg = `后端接口${code}异常`;
         }
       }
 
-      ElMessage.error(errorMsg);
+      // 对于404错误不显示ElMessage
+      if (!message || !message.includes("404")) {
+        ElMessage.error(errorMsg);
+      }
       return Promise.reject(error);
     }
   }
