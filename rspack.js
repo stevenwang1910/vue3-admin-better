@@ -3,9 +3,26 @@
 // 禁用弃用警告
 process.noDeprecation = true;
 
-const { rspack } = require("@rspack/core");
 const path = require("path");
 const fs = require("fs");
+
+// 尝试加载 .env.local 文件
+const envLocalPath = path.resolve(__dirname, ".env.local");
+if (fs.existsSync(envLocalPath)) {
+  const envContent = fs.readFileSync(envLocalPath, "utf8");
+  envContent.split("\n").forEach(line => {
+    const trimmedLine = line.trim();
+    if (trimmedLine && !trimmedLine.startsWith("#")) {
+      const [key, ...values] = trimmedLine.split("=");
+      if (key && values.length > 0) {
+        process.env[key.trim()] = values.join("=").trim();
+      }
+    }
+  });
+  console.log("已加载 .env.local 文件");
+}
+
+const { rspack } = require("@rspack/core");
 // 引入layouts中的donationConsole函数
 const { donationConsole } = require("./layouts");
 

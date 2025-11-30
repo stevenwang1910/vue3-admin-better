@@ -14,8 +14,8 @@ const setting = {
   title: "Vue3 Admin Better",
   //简写
   abbreviation: "vab",
-  //开发环境端口号
-  devPort: "8091",
+  //开发环境端口号，优先从环境变量读取，否则使用默认值
+  devPort: (typeof process !== 'undefined' && process.env && process.env.DEV_PORT) || "8091",
   //copyright
   copyright: "zxwk1998",
   //是否显示页面底部自定义版权信息
