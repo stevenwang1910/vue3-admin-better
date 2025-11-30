@@ -324,6 +324,57 @@ export const asyncRoutes = [
     ],
   },
 
+  // 优惠券管理
+  {
+    path: "/coupon",
+    component: Layout,
+    redirect: "noRedirect",
+    name: "Coupon",
+    alwaysShow: true,
+    meta: { title: "优惠券管理", icon: "ticket", defaultOpen: true },
+    children: [
+      {
+        path: "index",
+        name: "CouponList",
+        component: () => import("@/views/coupon/index.vue"),
+        meta: {
+          title: "优惠券列表",
+          permissions: ["admin"],
+        },
+      },
+      {
+        path: "create",
+        name: "CouponCreate",
+        component: () => import("@/views/coupon/create.vue"),
+        meta: {
+          title: "新增优惠券",
+          permissions: ["admin"],
+          hidden: true,
+        },
+      },
+      {
+        path: "edit/:id",
+        name: "CouponEdit",
+        component: () => import("@/views/coupon/edit.vue"),
+        meta: {
+          title: "编辑优惠券",
+          permissions: ["admin"],
+          hidden: true,
+        },
+      },
+      {
+        path: "records/:id",
+        name: "CouponRecords",
+        component: () => import("@/views/coupon/records.vue"),
+        meta: {
+          title: "领取记录",
+          permissions: ["admin"],
+          hidden: true,
+        },
+      },
+    ],
+  },
+
   {
     path: "/external-store",
     component: Layout,
